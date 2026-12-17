@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC.STORE — Gaming do‘koni</title>
+<style>
+:root{--bg:#080b10;--panel:#111722;--line:#263344;--green:#35e58a;--muted:#aab6c5;--white:#f5f8fc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#142334 0,#080b10 45%);color:var(--white);font:16px/1.5 Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090e16ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green)}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--green);color:#06120b}
+button.secondary{background:#202b39;color:var(--white);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:34px 0}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 14px}.hero p{color:var(--muted);font-size:18px}
+.heroimg{min-height:220px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#0c1d2d,#102a21 55%,#17112d);display:grid;place-items:center;font-size:70px}
+.searchrow{display:flex;gap:10px;margin:12px 0 20px;flex-wrap:wrap}
+input,select{background:#0b111a;color:var(--white);border:1px solid var(--line);padding:12px;border-radius:11px;min-width:0}
+#search{flex:1;min-width:190px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{background:#1b2634;color:var(--white);border:1px solid var(--line)}.filters button.active{background:var(--green);color:#06120b}
+h2{margin:26px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.product{background:linear-gradient(160deg,#141e2b,#0d131c);border:1px solid var(--line);border-radius:18px;padding:14px}
+.pic{height:130px;border-radius:13px;background:linear-gradient(135deg,#142b3d,#172b20);display:grid;place-items:center;font-size:52px;margin-bottom:12px}
+.product h3{margin:4px 0}.muted{color:var(--muted);font-size:14px}.price{font-size:20px;font-weight:800;color:var(--green);margin:10px 0}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions button{flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}.cartitem{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+footer{color:var(--muted);text-align:center;padding:35px 10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0}.heroimg{min-height:150px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.logo{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="logo">PC<span>.</span>STORE</div><div class="actions"><button class="secondary" onclick="showCart()">🛒 Savat (<b id="count">0</b>)</button><button class="secondary" onclick="toggleAdmin()">⚙ Admin</button></div></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="muted">GAMING AKSESSUARLAR DO‘KONI</div><h1>O‘yiningni yangi darajaga olib chiq.</h1><p>Klaviatura, gaming sichqoncha va katta kovriklar — barchasi PC.STORE’da.</p><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Mahsulotlarni ko‘rish</button></div>
+<div class="heroimg" aria-label="Gaming jihozlari">⌨️ 🖱️ 🎧</div>
+</section>
+<section id="catalog"><h2>Mahsulotlar</h2>
+<div class="searchrow"><input id="search" placeholder="Mahsulot qidirish..." oninput="render()"><select id="sort" onchange="render()"><option value="">Saralash</option><option value="low">Arzonidan</option><option value="high">Qimmatidan</option></select></div>
+<div class="filters"><button class="active" onclick="setCat('Barchasi',this)">Barchasi</button><button onclick="setCat('Klaviatura',this)">Klaviatura</button><button onclick="setCat('Sichqoncha',this)">Sichqoncha</button><button onclick="setCat('Kovrik',this)">Kovrik</button></div>
+<div class="grid" id="products"></div></section>
+<section id="cart" class="panel hidden"><div class="top"><h2 style="margin:0">Savatcha</h2><button class="secondary" onclick="hideCart()">Yopish</button></div><div id="cartitems"></div><h3 id="total"></h3><h3>Buyurtma ma’lumotlari</h3><div class="row"><input id="buyer" placeholder="Ismingiz"><input id="phone" placeholder="Telefon raqamingiz"></div><input id="city" style="width:100%;margin-top:10px" placeholder="Shahar / tuman"><button style="margin-top:10px" onclick="makeOrder()">Buyurtma matnini tayyorlash</button><textarea id="ordertext" class="hidden" style="width:100%;height:130px;margin-top:12px;background:#0b111a;color:white;border:1px solid var(--line);border-radius:10px;padding:10px"></textarea><button id="copybtn" class="secondary hidden" onclick="copyOrder()">Matnni nusxalash</button><p class="muted">Demo: buyurtma hozircha hech qayerga yuborilmaydi. Matnni nusxalab do‘kon egasiga yuborish mumkin.</p></section>
+<section id="admin" class="panel hidden"><div class="top"><h2 style="margin:0">Admin panel</h2><button class="secondary" onclick="toggleAdmin()">Yopish</button></div><p class="muted">Bu sinov paneli. Mahsulot va narxlar faqat shu brauzerda saqlanadi.</p><div class="row"><input id="pname" placeholder="Mahsulot nomi"><select id="pcat"><option>Klaviatura</option><option>Sichqoncha</option><option>Kovrik</option></select><input id="pprice" type="number" placeholder="Narxi (so‘m)"><input id="pemoji" placeholder="Belgi, masalan ⌨️"></div><button style="margin-top:10px" onclick="addProduct()">Mahsulot qo‘shish</button><div id="adminlist"></div></section>
+</main>
+<footer>© 2026 PC.STORE · Demo internet-do‘kon</footer>
+<script>
+const defaults=[
+{id:1,name:'RGB mexanik klaviatura',cat:'Klaviatura',price:250000,emoji:'⌨️'},
+{id:2,name:'Gaming sichqoncha',cat:'Sichqoncha',price:120000,emoji:'🖱️'},
+{id:3,name:'Katta gaming kovrik',cat:'Kovrik',price:90000,emoji:'🟪'},
+{id:4,name:'Oq RGB klaviatura',cat:'Klaviatura',price:280000,emoji:'⌨️'},
+{id:5,name:'Simsiz gaming sichqoncha',cat:'Sichqoncha',price:160000,emoji:'🖱️'},
+{id:6,name:'RGB chetli kovrik',cat:'Kovrik',price:140000,emoji:'🟦'}];
+let products=JSON.parse(localStorage.getItem('pcstore_products')||'null')||defaults;
+let cart={},category='Barchasi';
+const money=n=>Number(n).toLocaleString('uz-UZ')+' so‘m';
+function save(){localStorage.setItem('pcstore_products',JSON.stringify(products))}
+function render(){
+let q=document.getElementById('search').value.toLowerCase(),sort=document.getElementById('sort').value;
+let a=products.filter(p=>(category==='Barchasi'||p.cat===category)&&p.name.toLowerCase().includes(q));
+if(sort==='low')a.sort((x,y)=>x.price-y.price);if(sort==='high')a.sort((x,y)=>y.price-x.price);
+document.getElementById('products').innerHTML=a.map(p=>`<article class="product"><div class="pic">${p.emoji||'🎮'}</div><div class="muted">${p.cat}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="actions"><button onclick="addCart(${p.id})">Savatga qo‘shish</button></div></article>`).join('')||'<p class="muted">Mahsulot topilmadi.</p>';
+renderCart();renderAdmin();
+}
+function setCat(c,b){category=c;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function addCart(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function renderCart(){let entries=Object.entries(cart).filter(([id,n])=>n>0),sum=0;document.getElementById('count').textContent=entries.reduce((s,[id,n])=>s+n,0);document.getElementById('cartitems').innerHTML=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return '';sum+=p.price*n;return `<div class="cartitem"><span>${p.name} × ${n}</span><span>${money(p.price*n)} <button class="secondary" onclick="removeCart(${id})">−</button></span></div>`}).join('')||'<p class="muted">Savatcha hozircha bo‘sh.</p>';document.getElementById('total').textContent='Jami: '+money(sum)}
+function removeCart(id){cart[id]=Math.max(0,(cart[id]||0)-1);renderCart()}
+function showCart(){document.getElementById('cart').classList.remove('hidden');document.getElementById('cart').scrollIntoView({behavior:'smooth'})}
+function hideCart(){document.getElementById('cart').classList.add('hidden')}
+function toggleAdmin(){document.getElementById('admin').classList.toggle('hidden');renderAdmin()}
+function addProduct(){let name=document.getElementById('pname').value.trim(),price=Number(document.getElementById('pprice').value);if(!name||price<=0){alert('Mahsulot nomi va to‘g‘ri narx kiriting.');return}products.push({id:Date.now(),name,cat:document.getElementById('pcat').value,price,emoji:document.getElementById('pemoji').value||'🎮'});save();document.getElementById('pname').value='';document.getElementById('pprice').value='';render()}
+function renderAdmin(){let el=document.getElementById('adminlist');if(!el)return;el.innerHTML=products.map(p=>`<div class="cartitem"><span>${p.name} — ${money(p.price)}</span><span><button class="secondary" onclick="editPrice(${p.id})">Narx</button> <button class="secondary" onclick="deleteProduct(${p.id})">O‘chirish</button></span></div>`).join('')}
+function editPrice(id){let p=products.find(x=>x.id===id),v=prompt('Yangi narx (so‘m):',p.price);if(v!==null&&Number(v)>0){p.price=Number(v);save();render()}}
+function deleteProduct(id){if(confirm('Mahsulot o‘chirilsinmi?')){products=products.filter(p=>p.id!==id);save();render()}}
+function makeOrder(){let items=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{let p=products.find(x=>x.id==id);return p?`${p.name} × ${n} — ${money(p.price*n)}`:''}).filter(Boolean);if(!items.length){alert('Avval savatga mahsulot qo‘shing.');return}let t=`PC.STORE BUYURTMA\\nIsm: ${buyer.value}\\nTelefon: ${phone.value}\\nManzil: ${city.value}\\n\\n${items.join('\\n')}\\n\\n${total.textContent}`;ordertext.value=t;ordertext.classList.remove('hidden');copybtn.classList.remove('hidden')}
+function copyOrder(){ordertext.select();document.execCommand('copy');alert('Buyurtma matni nusxalandi.')}
+render();
+</script>
+</body></html>
